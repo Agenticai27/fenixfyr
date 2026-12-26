@@ -1,8 +1,12 @@
 <section class="hero">
   <h1><span>Burn old.</span> <span>Build new.</span></h1>
   <div class="hero-copy">
+    <%- if selling? -%>
     <p>Protein, creatine, belts, bands and wraps. Choose what you need, copy the partner code, and buy it at the source.</p>
-    <p class="hero-do"><a class="btn" href="/supplements/">Shop supplements</a> <a class="btn btn-line" href="/accessories/">Shop accessories</a></p>
+    <%- else -%>
+    <p>Protein, creatine, belts, bands and wraps. Find out what to look for before you spend your money.</p>
+    <%- end -%>
+    <p class="hero-do"><a class="btn" href="/supplements/"><%= selling? ? 'Shop' : 'See' %> supplements</a> <a class="btn btn-line" href="/accessories/"><%= selling? ? 'Shop' : 'See' %> accessories</a></p>
   </div>
   <div class="hero-shelf" aria-hidden="true">
     <%- %w[bands tub belt jar gripper shaker wraps].each do |k| -%>
@@ -21,6 +25,7 @@
 </section>
 <%- end -%>
 
+<%- if selling? -%>
 <section class="how on-ink" aria-labelledby="how-title">
   <h2 id="how-title">How buying works</h2>
   <ol>
@@ -30,6 +35,7 @@
   </ol>
   <p class="how-note">We earn a commission when you buy through a partner link. <a href="/disclosure/">How we make money</a></p>
 </section>
+<%- end -%>
 
 <section class="follow on-orange" aria-labelledby="follow-title">
   <svg class="follow-wing" viewBox="528 90 252 375" aria-hidden="true"><path d="<%= logo['wingR'].sub(/\AM534.1 283.2.*?L548.2 455.7/, 'M534.1 283.2L548.2 455.7') %>"/></svg>
