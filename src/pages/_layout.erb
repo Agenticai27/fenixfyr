@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="<%= region['lang'] %>" data-region="<%= region['key'] %>">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title><%= h title %></title>
+<meta name="description" content="<%= h description %>">
+<%- unless path == '/404.html' -%>
+<link rel="canonical" href="<%= url %>">
+<link rel="alternate" hreflang="en-us" href="<%= url('fenixfyr.com') %>">
+<link rel="alternate" hreflang="en-ca" href="<%= url('fenixfyr.ca') %>">
+<link rel="alternate" hreflang="x-default" href="<%= url('fenixfyr.com') %>">
+<%- end -%>
+<meta property="og:site_name" content="FENIXFYR">
+<meta property="og:title" content="<%= h title %>">
+<meta property="og:description" content="<%= h description %>">
+<meta property="og:image" content="https://<%= region['host'] %>/assets/img/fenixfyr-logo-original.jpg">
+<meta property="og:locale" content="<%= region['lang'].tr('-', '_') %>">
+<meta name="theme-color" content="#F4F1E9">
+<link rel="icon" href="/assets/img/mark.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/img/touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Oswald:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="<%= asset('css/site.css') %>">
+<%- if r -%>
+<script type="application/ld+json"><%= recipe_ld %></script>
+<%- end -%>
+</head>
+<body class="on-<%= field %>">
+<a class="skip" href="#main">Skip to content</a>
+<%- if ca? -%>
+<p class="strip">You're on the Canadian site. <a data-peer href="<%= peer_url(path == '/404.html' ? '/' : path) %>">Go to the main site, fenixfyr.com</a></p>
+<%- else -%>
+<div class="strip strip-ask" id="region-ask" hidden>
+  <p>In Canada? fenixfyr.ca has links and prices for Canada.</p>
+  <a class="strip-go" data-peer href="<%= peer_url(path == '/404.html' ? '/' : path) %>">Go to fenixfyr.ca</a>
+  <button type="button" id="region-stay">Stay here</button>
+</div>
+<%- end -%>
+<header class="top">
+  <a class="brand" href="/" aria-label="FENIXFYR home">
+    <%= partial('mark') %>
+    <svg class="word" viewBox="37 695 919 183" aria-hidden="true"><path fill-rule="evenodd" d="<%= logo['word'] %>"/></svg>
+  </a>
+  <nav class="nav" id="nav" aria-label="Main">
+    <%- nav.each do |to, name| -%>
+    <a href="<%= to %>"<%= ' aria-current="page"' if here?(to) %>><%= name %></a>
+    <%- end -%>
+  </nav>
+  <div class="tools">
+    <a class="region" data-peer href="<%= peer_url(path == '/404.html' ? '/' : path) %>" aria-label="<%= ca? ? 'Canadian site. Switch to fenixfyr.com' : 'US site. Switch to fenixfyr.ca' %>"><span<%= ' class="on"' unless ca? %>>US</span><span<%= ' class="on"' if ca? %>>CA</span></a>
+    <a class="ig" href="<%= instagram %>" target="_blank" rel="noopener" aria-label="FENIXFYR on Instagram, @fenixfyr"><%= partial('ig') %></a>
+    <button class="burger" type="button" aria-expanded="false" aria-controls="nav"><span class="burger-label">Menu</span></button>
+  </div>
+</header>
+<main id="main">
+<%= body %>
+</main>
+<footer class="foot">
+  <img class="foot-logo" src="/assets/img/fenixfyr-logo-original.jpg" width="982" height="1016" alt="FENIXFYR Fitness and Wellness" loading="lazy">
+  <div class="foot-main">
+    <a class="foot-ig" href="<%= instagram %>" target="_blank" rel="noopener"><%= partial('ig') %><span>@fenixfyr</span></a>
+    <nav class="foot-nav" aria-label="Footer">
+      <%- nav.each do |to, name| -%>
+      <a href="<%= to %>"><%= name %></a>
+      <%- end -%>
+      <a href="/disclosure/">How we make money</a>
+      <a data-peer href="<%= peer_url('/') %>"><%= ca? ? 'Main site: fenixfyr.com' : 'Canada: fenixfyr.ca' %></a>
+    </nav>
+    <p class="small">Some links are partner links, and we earn a commission if you buy. Supplement information is general, not medical advice. Talk to a doctor or pharmacist first if you're under 18, pregnant, taking medication or managing a condition.</p>
+    <p class="small">&copy; <%= Time.now.year %> FENIXFYR</p>
+  </div>
+</footer>
+<script src="<%= asset('js/site.js') %>" defer></script>
+<%- if training? -%>
+<script src="<%= asset('js/moves.js') %>" defer></script>
+<script src="<%= asset('js/figure.js') %>" defer></script>
+<script src="<%= asset('js/training.js') %>" defer></script>
+<%- end -%>
+</body>
+</html>

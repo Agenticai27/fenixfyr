@@ -1,0 +1,18 @@
+<section class="page-top on-<%= field %>">
+  <h1><%= section['name'] %></h1>
+  <p><%= section['intro'] %></p>
+  <%- if section['groups'].size > 1 -%>
+  <p class="jump"><% section['groups'].each do |id, name| %><a href="#<%= id %>"><%= name %></a> <% end %></p>
+  <%- end -%>
+</section>
+<%- section['groups'].each do |id, name| list = in_section(section['key']).select { |p| p['group'] == id } -%>
+<section class="aisle" id="<%= id %>"<%= section['groups'].size > 1 ? " aria-labelledby=\"#{id}-title\"" : ' aria-label="All accessories"' %>>
+  <%- if section['groups'].size > 1 -%>
+  <div class="aisle-head"><h2 id="<%= id %>-title"><%= name %></h2></div>
+  <%- end -%>
+  <%= partial('goods', list: list, cols: list.size % 4 == 0 ? 4 : 3) %>
+</section>
+<%- end -%>
+<%- if section['key'] == 'supplements' -%>
+<%= partial('label_note') %>
+<%- end -%>

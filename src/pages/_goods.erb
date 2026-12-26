@@ -1,0 +1,12 @@
+<ul class="goods" style="--n:<%= cols %>">
+  <%- list.each do |p| o = offers(p).first -%>
+  <li class="good"><a href="<%= product_path(p) %>">
+    <div class="good-art"><%= partial('art', kind: p['art']) %></div>
+    <h3><%= h p['name'] %></h3>
+    <p><%= h fill(p['line']) %></p>
+    <%- if o -%>
+    <span class="tag<%= ' tag-sample' if o['sample'] %>"><%= h [o['saving'], o['code'] && "code #{o['code']}"].compact.join(', ') %></span>
+    <%- end -%>
+  </a></li>
+  <%- end -%>
+</ul>

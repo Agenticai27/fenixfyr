@@ -1,0 +1,25 @@
+<section class="page-top on-cream">
+  <h1>Wellness</h1>
+  <p>Training is an hour. This is for the other twenty-three.</p>
+</section>
+<section class="breathe breathe-wide" aria-labelledby="breathe-title">
+  <%= partial('breath') %>
+</section>
+<%- wellness.each do |w| -%>
+<section class="routine" id="<%= w['id'] %>" aria-labelledby="<%= w['id'] %>-title">
+  <div class="routine-head">
+    <h2 id="<%= w['id'] %>-title"><%= h w['name'] %></h2>
+    <p><%= h w['intro'] %></p>
+  </div>
+  <ol class="routine-steps">
+    <%- w['steps'].each do |name, time, how| -%>
+    <li><h3><%= h name %></h3><span><%= h time %></span><p><%= h how %></p></li>
+    <%- end -%>
+  </ol>
+</section>
+<%- end -%>
+<section class="guide on-ink">
+  <h2>How much is enough?</h2>
+  <p><%= h region['guide']['text'] %></p>
+  <p><a href="<%= region['guide']['url'] %>" target="_blank" rel="noopener"><%= h region['guide']['source'] %></a></p>
+</section>

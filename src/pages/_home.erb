@@ -1,0 +1,41 @@
+<section class="hero">
+  <h1><span>Burn old.</span> <span>Build new.</span></h1>
+  <div class="hero-copy">
+    <p>Protein, creatine, belts, bands and wraps. Choose what you need, copy the partner code, and buy it at the source.</p>
+    <p class="hero-do"><a class="btn" href="/supplements/">Shop supplements</a> <a class="btn btn-line" href="/accessories/">Shop accessories</a></p>
+  </div>
+  <div class="hero-shelf" aria-hidden="true">
+    <%- %w[bands tub belt jar gripper shaker wraps].each do |k| -%>
+    <%= partial('art', kind: k) %>
+    <%- end -%>
+  </div>
+</section>
+
+<%- [['supplements', 'Supplements', 'on-cream'], ['accessories', 'Gym accessories', 'on-yellow']].each do |key, name, field| -%>
+<section class="aisle <%= field %>" aria-labelledby="<%= key %>-title">
+  <div class="aisle-head">
+    <h2 id="<%= key %>-title"><%= name %></h2>
+    <a href="/<%= key %>/">See all <%= in_section(key).size %></a>
+  </div>
+  <%= partial('goods', list: in_section(key).select { |p| p['featured'] }, cols: 4) %>
+</section>
+<%- end -%>
+
+<section class="how on-ink" aria-labelledby="how-title">
+  <h2 id="how-title">How buying works</h2>
+  <ol>
+    <li><h3>Choose</h3><p>Each product page tells you what to look for on the label or the stitching.</p></li>
+    <li><h3>Copy the code</h3><p>Where a partner gives us a code, it's on the page with a copy button.</p></li>
+    <li><h3>Buy at the partner</h3><p>You check out on their store. They handle payment, shipping and returns.</p></li>
+  </ol>
+  <p class="how-note">We earn a commission when you buy through a partner link. <a href="/disclosure/">How we make money</a></p>
+</section>
+
+<section class="follow on-orange" aria-labelledby="follow-title">
+  <svg class="follow-wing" viewBox="528 90 252 375" aria-hidden="true"><path d="<%= logo['wingR'].sub(/\AM534.1 283.2.*?L548.2 455.7/, 'M534.1 283.2L548.2 455.7') %>"/></svg>
+  <div>
+    <h2 id="follow-title">Gear that fights with you</h2>
+    <p>New products and codes go up on Instagram first.</p>
+    <a class="btn" href="<%= instagram %>" target="_blank" rel="noopener">Follow @fenixfyr</a>
+  </div>
+</section>

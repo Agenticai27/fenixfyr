@@ -1,0 +1,41 @@
+<article class="product">
+  <div class="product-art on-<%= product['field'] %>"><%= partial('art', kind: product['art']) %></div>
+  <div class="product-info">
+    <a class="back" href="/<%= section['key'] %>/"><%= section['name'] %></a>
+    <h1><%= h product['name'] %></h1>
+    <p class="product-line"><%= h fill(product['line']) %></p>
+    <%- if offers(product).empty? -%>
+    <div class="offer offer-wait">
+      <p><strong>No partner yet.</strong> We'll add a link and a code here once we have one. New codes go up on Instagram first.</p>
+      <a class="btn" href="<%= instagram %>" target="_blank" rel="noopener">Follow @fenixfyr</a>
+    </div>
+    <%- end -%>
+    <%- offers(product).each do |o| -%>
+    <div class="offer<%= ' offer-sample' if o['sample'] %>">
+      <%- if o['sample'] -%><p class="offer-flag">Sample. Only shown in your local preview until you add a partner.</p><%- end -%>
+      <div class="offer-top"><div><p class="offer-by"><%= h o['partner'] %></p><p class="offer-what"><%= h o['product'] %></p></div><% if o['price'] && o['price'][region['key']] %><p class="offer-price">$<%= '%.2f' % o['price'][region['key']] %> <span><%= region['currency'] %></span></p><% end %></div>
+      <%- if o['code'] -%>
+      <div class="code"><div><span><%= h(o['saving'] ? "#{o['saving']} with code" : 'Use code') %></span><b><%= h o['code'] %></b></div><button type="button" data-copy="<%= h o['code'] %>">Copy</button></div>
+      <%- end -%>
+      <%- if o['sample'] -%>
+      <span class="btn btn-hot" aria-disabled="true">Buy at <%= h o['partner'] %></span>
+      <%- else -%>
+      <a class="btn btn-hot" href="<%= h o['url'][region['key']] %>" target="_blank" rel="sponsored noopener">Buy at <%= h o['partner'] %></a>
+      <%- end -%>
+      <p class="offer-note">Partner link. We earn a commission if you buy. <a href="/disclosure/">How we make money</a></p>
+    </div>
+    <%- end -%>
+    <p><%= h fill(product['about']) %></p>
+    <h2>What to look for</h2>
+    <ul class="look">
+      <%- product['look'].each do |x| -%>
+      <li><%= h fill(x) %></li>
+      <%- end -%>
+    </ul>
+    <p class="know"><strong>Good to know:</strong> <%= h fill(product['know']) %></p>
+  </div>
+</article>
+<section class="aisle aisle-more" aria-labelledby="more-title">
+  <div class="aisle-head"><h2 id="more-title">Also on the shelf</h2><a href="/<%= section['key'] %>/">See all <%= in_section(section['key']).size %></a></div>
+  <%= partial('goods', list: neighbours(product), cols: 4) %>
+</section>

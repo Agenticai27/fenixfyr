@@ -1,0 +1,15 @@
+<section class="session" id="session" aria-labelledby="session-title">
+  <div class="session-head">
+    <h2 id="session-title" aria-live="polite">Your 20 minutes</h2>
+    <p id="session-how">5 moves, 4 rounds. Work for 40 seconds, rest for 20.</p>
+    <div class="session-do">
+      <button class="btn" type="button" id="session-start">Start the timer</button>
+      <button class="btn btn-line" type="button" id="session-swap">Give me different moves</button>
+    </div>
+  </div>
+  <ol class="moves" id="session-moves">
+    <%- %w[squat pushup lunge climber burpee].map { |id| moves.find { |m| m['id'] == id } }.each do |m| -%>
+    <li class="move"><div class="fig" data-move="<%= m['id'] %>"></div><h3><%= h m['name'] %></h3><p><%= h m['cue'] %></p></li>
+    <%- end -%>
+  </ol>
+</section>

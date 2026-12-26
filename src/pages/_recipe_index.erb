@@ -1,0 +1,5 @@
+<ul class="index">
+  <%- recipes.each do |x| -%>
+  <li><a href="/recipes/<%= x['id'] %>/"><span class="index-name"><%= h x['name'] %></span><span class="index-meta"><%= x['when'] %>, <%= x['minutes'] %> min</span></a></li>
+  <%- end -%>
+</ul>

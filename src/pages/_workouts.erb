@@ -1,0 +1,21 @@
+<section class="page-top on-orange">
+  <h1>Workouts</h1>
+  <p>Say what you've got. We'll fill the time.</p>
+</section>
+<%= partial('builder') %>
+<%= partial('session') %>
+<section class="library" aria-labelledby="library-title">
+  <div class="library-head">
+    <h2 id="library-title">Every move</h2>
+    <div class="filter" role="group" aria-label="Filter moves">
+      <%- [['all', 'All'], ['legs', 'Legs'], ['upper', 'Upper body'], ['core', 'Core'], ['dumbbells', 'Dumbbells']].each_with_index do |(k, n), i| -%>
+      <button type="button" data-filter="<%= k %>" aria-pressed="<%= i.zero? %>"><%= n %></button>
+      <%- end -%>
+    </div>
+  </div>
+  <ul class="moves moves-all" id="library">
+    <%- moves.each do |m| -%>
+    <li class="move" data-tags="<%= (m['focus'] + [m['kit']]).join(' ') %>"><div class="fig" data-move="<%= m['id'] %>"></div><h3><%= h m['name'] %></h3><p><%= h m['cue'] %></p></li>
+    <%- end -%>
+  </ul>
+</section>

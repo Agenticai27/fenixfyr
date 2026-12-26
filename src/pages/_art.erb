@@ -1,0 +1,39 @@
+<%- boxes = { 'tub' => '32 0 136 240', 'tall' => '46 0 108 240', 'bolt' => '40 0 120 240', 'jar' => '40 0 120 240', 'pouch' => '32 0 136 240', 'sticks' => '34 0 136 240', 'capsules' => '50 0 118 240', 'softgels' => '50 0 118 240', 'tablets' => '50 0 118 240', 'dropper' => '56 0 88 240', 'belt' => '8 0 184 240', 'wraps' => '14 0 152 240', 'bands' => '22 0 156 240', 'gripper' => '34 0 132 240', 'eight' => '42 0 116 240', 'shaker' => '46 0 108 240' } -%>
+<svg class="art art-<%= kind %>" viewBox="<%= boxes.fetch(kind) %>" aria-hidden="true">
+<%- if kind == 'tub' -%>
+<path class="a1" d="M42 36h116v36H42zM32 78h136v156l-6 6H38l-6-6z"/><path class="l4" d="M58 42v24M72 42v24M86 42v24M100 42v24M114 42v24M128 42v24M142 42v24"/><path class="a2" d="M32 106h136v98H32z"/><path class="a1" d="M48 190 74 118h24L72 190z"/><path class="a3" d="M84 190l26-72h24l-26 72z"/><path class="a4" d="M120 190l26-72h10v28l-16 44z"/>
+<%- elsif kind == 'tall' -%>
+<path class="a1" d="M56 14h88v32H56zM46 52h108v182l-6 6H52l-6-6z"/><path class="l4" d="M70 20v20M85 20v20M100 20v20M115 20v20M130 20v20"/><path class="a3" d="M46 84h108v118H46z"/><path class="a1" d="M58 188V118l20-18v88z"/><path class="a2" d="M90 188v-56l20-18v74z"/><path class="a1" d="M122 188v-40l20-18v58z"/>
+<%- elsif kind == 'bolt' -%>
+<path class="a2" d="M50 66h100v30H50z"/><path class="a1" d="M40 102h120v132l-6 6H46l-6-6z"/><path class="a3" d="M112 114 72 178h26l-10 48 42-66h-28z"/>
+<%- elsif kind == 'jar' -%>
+<path class="a1" d="M46 112h108v30H46zM40 148h120v86l-6 6H46l-6-6z"/><path class="l4" d="M62 118v18M78 118v18M94 118v18M110 118v18M126 118v18M142 118v18"/><path class="a4" d="M40 166h120v50H40z"/><path class="a2" d="M54 204l14-26h78l-14 26z"/>
+<%- elsif kind == 'pouch' -%>
+<path class="a1" d="M46 26h108l14 208-6 6H38l-6-6z"/><path class="a3" d="M44.7 46h110.6l1 14H43.7z"/><path class="a2" d="M100 210C62 184 58 140 100 92c42 48 38 92 0 118z"/><path class="l1" d="M100 116v104M100 150l18-18M100 150l-18-18M100 178l20-20M100 178l-20-20"/>
+<%- elsif kind == 'sticks' -%>
+<path class="a1" d="M34 40h38v200H34z"/><path class="a2" d="M83 66h38v174H83z"/><path class="a3" d="M132 22h38v218h-38z"/><path class="l4" d="M34 54h38M34 226h38"/><path class="l1" d="M83 80h38M83 226h38M132 36h38M132 226h38"/><path class="a4" d="M44 190l18-90v44l-18 90z"/><path class="a1" d="M93 200l18-90v44l-18 60zM142 190l18-110v44l-18 100z"/>
+<%- elsif %w[capsules softgels tablets].include?(kind) -%>
+<path class="a1" d="M64 62h72v30H64zM60 98h80l10 16v120l-6 6H56l-6-6V114z"/><path class="l4" d="M78 68v18M92 68v18M108 68v18M122 68v18"/>
+<%- if kind == 'capsules' -%>
+<path class="a3" d="M50 130h100v80H50z"/><path class="a1" d="M62 198v-56h12l26 30 26-30h12v56h-15v-29l-23 25-23-25v29z"/><path class="a2" d="M130 222h20v18h-20a9 9 0 0 1 0-18z"/><path class="a4 o1" d="M148 222h10a9 9 0 0 1 0 18h-10z"/>
+<%- elsif kind == 'softgels' -%>
+<path class="a2" d="M50 130h100v80H50z"/><path class="a1" d="M60 170c18-26 46-26 62-4l16-14v36l-16-14c-16 22-44 22-62-4z"/><ellipse class="a3 o1" cx="150" cy="229" rx="17" ry="10"/>
+<%- else -%>
+<path class="a4" d="M50 130h100v80H50z"/><path class="a2" d="M62 142h22v24H62zM116 142h22v24h-22zM89 174h22v24H89z"/><path class="a3" d="M89 142h22v24H89zM62 174h22v24H62zM116 174h22v24h-22z"/><circle class="a3 o1" cx="154" cy="227" r="12"/>
+<%- end -%>
+<%- elsif kind == 'dropper' -%>
+<path class="a2" d="M88 38c0-16 24-16 24 0v30H88z"/><path class="a1" d="M78 68h44v28H78zM82 100h36l26 26v108l-6 6H62l-6-6V126z"/><path class="a3" d="M56 144h88v68H56z"/><path class="a1" d="M100 160a18 18 0 0 1 18 18H82a18 18 0 0 1 18-18zM72 184h56v7H72zM82 197h36v6H82z"/>
+<%- elsif kind == 'belt' -%>
+<path class="a2" d="M8 138a92 32 0 0 1 184 0a92 32 0 0 1-184 0z"/><path class="a1" d="M8 138a92 32 0 0 0 184 0v70a92 32 0 0 1-184 0z"/><path class="d3" d="M16 158a84 30 0 0 0 168 0M16 206a84 28 0 0 0 168 0"/><path class="a3" d="M72 164h56v80H72z" transform="translate(0 -4)"/><path class="a1" d="M84 172h32v56H84z"/><path class="a4" d="M96 164h8v44h-8z"/>
+<%- elsif kind == 'wraps' -%>
+<path class="l1 w8" d="M126 46c-16-34 34-34 24 0"/><path class="a2" d="M112 44h54v196h-54z"/><path class="a3" d="M124 44h8v150h-8zM146 44h8v150h-8z"/><path class="a1" d="M112 194h54v46h-54z"/><circle class="a1" cx="60" cy="194" r="46"/><circle class="r2" cx="60" cy="194" r="34"/><circle class="r3" cx="60" cy="194" r="21"/><circle class="a4" cx="60" cy="194" r="9"/>
+<%- elsif kind == 'bands' -%>
+<rect class="s3" x="25" y="13" width="30" height="224" rx="15" style="stroke-width:6"/><rect class="s2" x="74" y="16" width="36" height="218" rx="18" style="stroke-width:12"/><rect class="s1" x="136" y="19" width="32" height="211" rx="16" style="stroke-width:20"/>
+<%- elsif kind == 'gripper' -%>
+<path class="s1" d="M82 104 58 168M118 104l24 64" style="stroke-width:10"/><circle class="s1" cx="100" cy="74" r="32" style="stroke-width:10"/><circle class="s3" cx="100" cy="74" r="20" style="stroke-width:8"/><path class="a2" d="M54 132l22 8-18 92-6 8H38l-4-8z"/><path class="a2" d="M146 132l-22 8 18 92 6 8h14l4-8z"/><path class="l1" d="M51 156l19 6M47 176l19 5M43 196l19 4M149 156l-19 6M153 176l-19 5M157 196l-19 4"/>
+<%- elsif kind == 'eight' -%>
+<path class="s2" d="M100 128C40 96 48 32 100 32s60 64 0 96-60 100 0 100 60-68 0-100z" style="stroke-width:24"/><path class="d1" d="M100 128C40 96 48 32 100 32s60 64 0 96-60 100 0 100 60-68 0-100z"/><path class="a1" d="M76 112h48v32H76z"/><path class="d3" d="M82 119h36M82 137h36"/>
+<%- elsif kind == 'shaker' -%>
+<path class="l1 w8" d="M120 40c34-14 34 26 14 26"/><path class="a2" d="M66 34h30v24H66z"/><path class="a1" d="M50 58h100v34H50z"/><path class="a4" d="M54 92h92l-10 148H64z"/><path class="a3" d="M57 140h86l-7 100H64z"/><path class="l1" d="M54 92h92l-10 148H64zM112 120h18M118 140h11M110 160h18M116 180h11M108 200h18"/><circle class="l1" cx="84" cy="214" r="13"/><path class="l1" d="M72 208h24M72 220h24"/>
+<%- end -%>
+</svg>

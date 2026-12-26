@@ -1,0 +1,35 @@
+<article class="recipe">
+  <header class="recipe-top on-yellow">
+    <a class="back" href="/recipes/">All recipes</a>
+    <h1><%= h r['name'] %></h1>
+    <p><%= h r['intro'] %></p>
+    <p class="recipe-facts"><%= r['when'] %>. <%= r['minutes'] %> minutes<%= ' ' + r['after'] if r['after'] %>.</p>
+  </header>
+  <div class="recipe-body">
+    <section class="ingredients" aria-labelledby="ing">
+      <h2 id="ing">Ingredients</h2>
+      <div class="serves" data-base="<%= r['serves'] %>">
+        <button type="button" data-step="-1" aria-label="Fewer servings">&minus;</button>
+        <output aria-live="polite">Serves <%= r['serves'] %></output>
+        <button type="button" data-step="1" aria-label="More servings">+</button>
+      </div>
+      <ul>
+        <%- r['ingredients'].each_with_index do |i, n| -%>
+        <li><label><input type="checkbox" name="i<%= n %>"><span><%= qty(i) %> <%= h fill(i['item']) %></span></label></li>
+        <%- end -%>
+      </ul>
+    </section>
+    <section class="method" aria-labelledby="how">
+      <h2 id="how">Method</h2>
+      <ol>
+        <%- r['steps'].each do |s| -%>
+        <li><%= h fill(s) %></li>
+        <%- end -%>
+      </ol>
+    </section>
+  </div>
+</article>
+<section class="band on-yellow" aria-labelledby="more">
+  <div class="band-head"><h2 id="more">Cook something else</h2></div>
+  <%= partial('recipe_index') %>
+</section>
