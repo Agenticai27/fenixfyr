@@ -1,0 +1,62 @@
+{
+  "com": {
+    "key": "com",
+    "host": "fenixfyr.com",
+    "lang": "en-US",
+    "currency": "USD",
+    "units": "us",
+    "peer": "fenixfyr.ca",
+    "peerPort": 4174,
+    "vars": {
+      "oven400": "400°F",
+      "oven425": "425°F",
+      "fish": "145°F",
+      "chicken": "165°F",
+      "cube": "3/4-inch",
+      "beltWidth": "4 inches",
+      "wrapLength": "12 to 18 inches",
+      "shaker": "24 to 28 oz",
+      "flavoured": "flavored"
+    },
+    "guide": {
+      "text": "US guidelines suggest at least 150 minutes of moderate activity a week, plus two days of strength work.",
+      "source": "CDC guidelines for adults",
+      "url": "https://www.cdc.gov/physical-activity-basics/guidelines/adults.html"
+    },
+    "label": {
+      "text": "In the US, supplements don’t need FDA approval before they go on sale, so outside testing is worth looking for.",
+      "source": "FDA on dietary supplements",
+      "url": "https://www.fda.gov/food/dietary-supplements"
+    }
+  },
+  "ca": {
+    "key": "ca",
+    "host": "fenixfyr.ca",
+    "lang": "en-CA",
+    "currency": "CAD",
+    "units": "ca",
+    "peer": "fenixfyr.com",
+    "peerPort": 4173,
+    "vars": {
+      "oven400": "200°C (400°F)",
+      "oven425": "220°C (425°F)",
+      "fish": "70°C",
+      "chicken": "74°C",
+      "cube": "2 cm",
+      "beltWidth": "10 cm",
+      "wrapLength": "30 to 45 cm",
+      "shaker": "700 to 800 mL",
+      "flavoured": "flavoured"
+    },
+    "guide": {
+      "text": "Canada's 24-hour movement guidelines suggest at least 150 minutes of moderate to vigorous activity a week, strength work twice a week, and 7 to 9 hours of sleep for adults under 65.",
+      "source": "Canadian 24-Hour Movement Guidelines",
+      "url": "https://csepguidelines.ca/"
+    },
+    "label": {
+      "text": "Vitamins, minerals and most sport supplements sold in Canada carry an 8-digit Natural Product Number (NPN) on the label. You can look it up.",
+      "source": "Health Canada product database",
+      "url": "https://www.canada.ca/en/health-canada/services/drugs-health-products/natural-non-prescription/applications-submissions/product-licensing/licensed-natural-health-products-database.html"
+    }
+  }
+}

@@ -1,0 +1,8 @@
+[
+ {"id":"mobility","name":"Loosen up","minutes":8,"intro":"For stiff mornings and long days in a chair. Go slowly and stop short of pain.",
+  "steps":[["Cat-cow","60 seconds","On hands and knees, round your back, then let it sink."],["Hip flexor stretch","60 seconds a side","Half-kneel, tuck your hips under and lean forward slightly."],["Thread the needle","45 seconds a side","From hands and knees, slide one arm under the other and rest your shoulder down."],["Deep squat hold","60 seconds","Hold a door frame if you need to. Rock side to side."],["Doorway chest stretch","45 seconds a side","Forearm on the frame, then turn away from it."]]},
+ {"id":"wind-down","name":"Wind down","minutes":30,"intro":"The last half hour before bed. Pick two of these and do them every night for a week.",
+  "steps":[["Lights low","30 minutes before","Overheads off, lamps on."],["Phone out of reach","25 minutes before","Charge it across the room, not beside your pillow."],["Write tomorrow's first job","15 minutes before","One line on paper, so your head can drop it."],["Four rounds of box breathing","5 minutes before","Use the breathing guide on this page."]]},
+ {"id":"walk","name":"Walk it off","minutes":15,"intro":"The easiest session here. No kit, no warm-up, no excuses about the weather. Wear a coat.",
+  "steps":[["Start easy","3 minutes","Shoulders down, arms loose."],["Pick up the pace","9 minutes","You can still talk, but you couldn't sing."],["Ease off","3 minutes","Slow down until your breathing settles."]]}
+]
