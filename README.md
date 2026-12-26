@@ -41,7 +41,7 @@ Open `src/data/products.json`, find the product, and fill in its `offers`:
 - `url` is your affiliate link. Leave out `com` or `ca` if the partner doesn't sell in that country, and the offer won't show there.
 - `code`, `saving` and `price` are optional. Some partner programs don't allow fixed prices, so check their terms.
 - A product can have more than one offer.
-- Until a product has a link, the public site says "No partner yet". The local preview shows a dashed sample instead, so you can see the layout.
+- Until a product has a link, its public page points to Instagram instead. The home page only talks about codes once there is at least one. The local preview shows dashed samples so you can see the layout.
 
 ## Change the content
 
