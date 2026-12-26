@@ -44,6 +44,9 @@ module Fenix
       live.empty? && preview? ? [SAMPLE] : live
     end
 
+    # False until this country has at least one partner link, so the site never promises codes it doesn't have.
+    def selling?; products.any? { |p| offers(p).any? } end
+
     def neighbours(p)
       list = in_section(p['section'])
       list.rotate(list.index(p) + 1).first(4)
@@ -58,7 +61,7 @@ module Fenix
     def partial(name, locals = {})
       b = binding
       locals.each { |k, v| b.local_variable_set(k, v) }
-      ERB.new(File.read(File.join(SRC, 'pages', "_#{name}.erb"), encoding: 'utf-8'), nil, '-').result(b)
+      ERB.new(File.read(File.join(SRC, 'pages', "_#{name}.erb"), encoding: 'utf-8'), trim_mode: '-').result(b)
     end
 
     def qty(ing)
@@ -98,7 +101,7 @@ module Fenix
 
   def self.pages(region, data)
     list = [
-      { path: '/', template: 'home', field: 'orange', title: 'FENIXFYR | Gym supplements and accessories', description: 'Protein, BCAAs, creatine, lifting belts, bands and wraps, with partner codes. Burn old. Build new.' },
+      { path: '/', template: 'home', field: 'orange', title: 'FENIXFYR | Gym supplements and accessories', description: 'Protein, BCAAs, creatine, lifting belts, bands and wraps, and what to look for before you buy. Burn old. Build new.' },
       { path: '/disclosure/', template: 'disclosure', field: 'cream', title: 'How we make money | FENIXFYR', description: 'FENIXFYR earns a commission from partner links and codes. Here is how that works.' },
       { path: '/404.html', template: 'missing', field: 'orange', title: 'Page not found | FENIXFYR', description: 'That page is gone.' }
     ]
