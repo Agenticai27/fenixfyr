@@ -102,7 +102,6 @@ module Fenix
   def self.pages(region, data)
     list = [
       { path: '/', template: 'home', field: 'orange', title: 'FENIXFYR | Gym supplements and accessories', description: 'Protein, BCAAs, creatine, lifting belts, bands and wraps, and what to look for before you buy. Burn old. Build new.' },
-      { path: '/disclosure/', template: 'disclosure', field: 'cream', title: 'How we make money | FENIXFYR', description: 'FENIXFYR earns a commission from partner links and codes. Here is how that works.' },
       { path: '/404.html', template: 'missing', field: 'orange', title: 'Page not found | FENIXFYR', description: 'That page is gone.' }
     ]
     SECTIONS.each do |s|
